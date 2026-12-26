@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'ua.mint.ai'
+  compileSdk 35
+  defaultConfig { applicationId 'ua.mint.ai'; minSdk 24; targetSdk 34; versionCode 18; versionName "16.0" }
+}

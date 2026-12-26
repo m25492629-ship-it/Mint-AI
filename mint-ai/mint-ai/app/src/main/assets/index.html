@@ -1,0 +1,180 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mint AI</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:sans-serif;background:radial-gradient(circle at 50% 18%,#14574a,#07151b 55%,#05080f);color:#eafff7;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700;font-size:19px;letter-spacing:1px}
+button{border:1px solid #ffffff22;background:#ffffff14;color:#eafff7;border-radius:22px;padding:10px 15px;font-size:15px}button:active{transform:scale(.93)}
+#hero{text-align:center;color:#7fdcc0;font-size:13px;padding-bottom:4px}
+#orb{width:170px;height:170px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#ffffff55,#4fe0a822 40%,#0b2b2b);box-shadow:0 0 45px #4fe0a866,inset 0 0 30px #4fe0a844;animation:glow 3s ease-in-out infinite}
+#orb svg{width:125px;height:125px;animation:float 3s ease-in-out infinite}
+.think #orb{animation:glow .6s infinite}.think svg{animation:spin 1s ease-in-out infinite!important}.talk svg{animation:float .5s ease-in-out infinite!important}
+.sleep #orb{opacity:.5}.sleep .eye{animation:none!important;transform:scaleY(.12)}
+@keyframes glow{50%{box-shadow:0 0 75px #4fe0a8aa,inset 0 0 40px #4fe0a866}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes spin{50%{transform:rotate(12deg) scale(.92)}}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}@keyframes blink{96%{transform:scaleY(.1)}}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.m{max-width:82%;padding:11px 15px;border-radius:20px 20px 20px 5px;background:#ffffff16;border:1px solid #ffffff18;white-space:pre-wrap;word-wrap:break-word;animation:in .25s}
+.me{align-self:flex-end;border-radius:20px 20px 5px 20px;background:linear-gradient(135deg,#19a879,#2479b8)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;flex-shrink:0}.bar button{white-space:nowrap;font-size:14px}
+form{display:flex;gap:8px;padding:8px 10px 14px}form button{background:#4fe0a8;color:#06251c}
+input{flex:1;min-width:0;border:1px solid #4fe0a855;background:#ffffff10;color:#fff;border-radius:22px;padding:11px 16px;font-size:15px}
+
+body{background:linear-gradient(130deg,#dff7ff,#e9e4ff,#dcfff1,#fbe8ff);background-size:300% 300%;animation:flow 10s ease infinite;color:#171a3d}
+@keyframes flow{50%{background-position:100% 100%}}
+header{background:#ffffff77;gap:8px}.who{flex:1}#status{font-size:12px;font-weight:400;letter-spacing:0;color:#6a6f99}
+button{background:#ffffffaa;color:#171a3d;border-color:#fff;box-shadow:0 3px 12px #6670d022}
+#hero{position:relative;padding:8px}
+#orb{position:relative;width:210px;height:210px;overflow:hidden;background:linear-gradient(#fff 25%,#c9d4ff 70%,#6f7ff0);border:2px solid #fff;box-shadow:0 10px 40px #6f7ff066;animation:breathe 4s ease-in-out infinite}
+.think #orb{animation:breathe .8s infinite}
+#orb svg{width:165px;height:165px;filter:drop-shadow(0 0 12px #3b2f9e88);transition:translate .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes breathe{50%{transform:scale(1.04)}}
+#eyes{transition:transform .25s}
+[data-e=nerv] svg{animation:shake .12s infinite!important}@keyframes shake{25%{transform:translate(-4px,1px) rotate(-3deg)}75%{transform:translate(4px,-1px) rotate(3deg)}}
+[data-e=hide] svg{translate:0 130px}[data-e=shy] svg{translate:28px 18px}
+#orb[data-e=love]{border-color:#ff5c9d;box-shadow:0 0 45px #ff5c9daa}
+.fx{position:absolute;font-size:36px;pointer-events:none;animation:pop 2.6s forwards}@keyframes pop{0%{opacity:0;transform:scale(0)}15%{opacity:1;transform:scale(1.25)}80%{opacity:1}100%{opacity:0;transform:translateY(-45px)}}
+.m{background:#ffffffcc;border-color:#fff;box-shadow:0 4px 14px #6670d022}
+.me{color:#fff;background:linear-gradient(120deg,#5b5ff0,#3f8cf5,#7b55e8);background-size:200% 200%;animation:in .25s,flow 4s ease infinite}
+input{background:#ffffffdd;color:#171a3d;border-color:#fff}form button{background:linear-gradient(135deg,#5b5ff0,#2fbf9b);color:#fff}
+#eyes rect,[data-part=eyes] rect{transition:.25s}#mouth,#brows{transition:.25s}
+[data-e=happy] svg{animation:hop .5s infinite!important}@keyframes hop{50%{transform:translateY(-14px) scale(1.05,.95)}}
+[data-e=sad] svg{translate:0 22px;filter:saturate(.4)}[data-e=angry] svg{animation:shake .2s infinite!important;filter:hue-rotate(110deg)}
+[data-e=surprised] svg{scale:1.15}
+header,.m:not(.me),input,.bar button,header button{background:linear-gradient(135deg,#ffffffb0,#ffffff38);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid #ffffffcc;box-shadow:inset 1px 1px 1px #fff,inset -1px -2px 6px #8fa0ff33,0 8px 24px #4a56b82b}
+header{margin:8px;border-radius:28px}
+body::before,body::after{content:'';position:fixed;width:260px;height:260px;border-radius:50%;z-index:-1;filter:blur(30px);animation:drift 9s ease-in-out infinite alternate}
+body::before{background:#8b7bff88;top:12%;left:-80px}body::after{background:#45e0b088;bottom:10%;right:-90px;animation-delay:-4s}@keyframes drift{to{transform:translate(70px,60px) scale(1.2)}}
+#hero{perspective:600px}#orb{transform-style:preserve-3d;rotate:var(--ax,1 0 0 0deg);box-shadow:inset -14px -18px 35px #4b55c066,inset 12px 14px 28px #fff,0 26px 35px -10px #35408a66}
+#orb::after{content:'';position:absolute;left:18%;top:7%;width:38%;height:20%;border-radius:50%;background:linear-gradient(#fff,#ffffff00);rotate:-25deg;pointer-events:none}
+form .rb{width:46px;height:46px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;background:#f1f0ec;color:#333;border:0}form .go{background:#c8633f;color:#fff}
+.circle{position:relative;flex:none;width:150px;height:150px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#fff,#8290f2);border:3px solid #fff;box-shadow:0 8px 24px #4a56b855;animation:in .3s}
+.circle svg{width:120px;height:120px;transition:translate .7s}.circle small{position:absolute;bottom:7px;font-size:11px;background:#0006;color:#fff;border-radius:9px;padding:2px 8px}
+.tears{display:none}[data-e=cry] .tears{display:inline}.tears path{stroke:#58b8ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:3 6;animation:tear .5s linear infinite}@keyframes tear{to{stroke-dashoffset:-18}}
+[data-e=cry] svg{animation:shake .3s infinite!important}
+#weather{position:fixed;inset:0;pointer-events:none;z-index:5;transition:background 1s}
+#weather.rain{background:linear-gradient(#37427022,#4a5ab055)}#weather i{position:absolute;top:-20px;width:2px;height:16px;background:#6f9cff;animation:fall .8s linear infinite}@keyframes fall{to{translate:0 105vh}}
+#weather.sun{z-index:-1}
+#weather.sun::before{content:'';position:absolute;left:50%;top:14%;width:180vw;height:180vw;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#0000 58%,#b18cff88 64%,#6fc3ff99 70%,#7ff0b899 76%,#ffe98aaa 82%,#ffb38aaa 88%,#ff8fc188 93%,#0000);filter:blur(10px);-webkit-mask:linear-gradient(#000 18%,#0000 48%);mask:linear-gradient(#000 18%,#0000 48%);animation:aurora 1.6s ease-out,shimmer 3s 1.6s ease-in-out infinite alternate}
+@keyframes aurora{from{opacity:0;scale:.6}}@keyframes shimmer{to{filter:blur(16px) hue-rotate(25deg);scale:1.04}}
+#weather.sun i{position:absolute;width:8px;height:8px;background:#fff;box-shadow:0 0 12px 4px #ffe9a8;border-radius:50%;animation:twinkle 1.8s ease-in-out infinite}@keyframes twinkle{0%,100%{scale:0;opacity:0}50%{scale:1;opacity:1}}
+#hero.gone{height:0;padding:0;overflow:hidden;flex:none}
+.circle{width:230px;height:230px;transition:width .4s,height .4s}.circle svg{width:185px;height:185px;transition:translate .7s,width .4s,height .4s}
+.circle.old{width:110px;height:110px}.circle.old svg{width:88px;height:88px}
+.circle:not(.old)::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#4b55e8 var(--p),#0000 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 0);animation:ring 4s linear forwards}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}@keyframes ring{to{--p:100%}}
+.circle [data-part=eyes]{animation:gaze 4s ease-in-out infinite}@keyframes gaze{30%{transform:translate(-5px,1px)}65%{transform:translate(5px,-2px)}}
+.stick{font-size:44px;animation:pop2 .5s;flex:none}@keyframes pop2{from{scale:0}70%{scale:1.3}}
+.mv{animation:2s ease-in-out infinite}.bounce{animation-name:m1;animation-duration:.8s}.spin{animation-name:m2}.sway{animation-name:m3}.zoom{animation-name:m4}.jelly{animation-name:m5;animation-duration:1s}.peek{animation-name:m6;animation-duration:3s}.float{animation-name:m7}.dash{animation-name:m8}
+@keyframes m1{50%{translate:0 -18px}}@keyframes m2{60%,100%{rotate:360deg}}@keyframes m3{25%{rotate:-18deg}75%{rotate:18deg}}@keyframes m4{50%{scale:1.22}}@keyframes m5{30%{scale:1.2 .82}60%{scale:.86 1.15}}@keyframes m6{40%{translate:0 60%}}@keyframes m7{50%{translate:12px -12px}}@keyframes m8{25%{translate:-30px 0;rotate:-10deg}75%{translate:30px 0;rotate:10deg}}
+.circle b{position:absolute;bottom:-30px;font-size:22px;animation:rise 2s linear infinite}@keyframes rise{to{translate:0 -260px;opacity:0}}
+.circle b{z-index:2}.circle u{position:absolute;left:-20%;right:-20%;bottom:0;height:0;background:#4f9dff77;border-radius:45% 55% 0 0;animation:flood 4s ease-in forwards,wave 1.2s ease-in-out infinite alternate}@keyframes flood{to{height:38%}}@keyframes wave{to{border-radius:55% 45% 0 0;translate:6% 0}}
+[data-e=cry] .tears path{stroke-width:4.5}.sys{align-self:center;font-size:12px;padding:5px 12px;border-radius:12px;background:#ffffffaa;animation:in .3s}
+.circle.leave .mv{animation:go 2.8s .3s ease-in forwards}.circle .case{animation:go 2.8s .3s ease-in forwards;bottom:40px;left:60%;font-size:40px}@keyframes go{to{translate:260px 0}}
+[data-e=sick] svg{filter:hue-rotate(-60deg) saturate(.8)}[data-e=hot] svg{filter:hue-rotate(160deg) saturate(1.5)}[data-e=cold] svg{filter:hue-rotate(40deg) brightness(1.2);animation:shake .1s infinite!important}[data-e=dizzy] svg{animation:spin 1s ease-in-out infinite!important}
+.circle{animation:blurin .7s ease-out,rock 3.5s .7s ease-in-out infinite}
+@keyframes blurin{from{opacity:0;scale:.5;filter:blur(18px)}60%{scale:1.05}}@keyframes rock{25%{rotate:-2.5deg;translate:3px -3px}75%{rotate:2.5deg;translate:-2px 3px}}
+.circle .mv{position:relative;z-index:1}.circle .mv.ghost{position:absolute;z-index:0;animation-delay:.14s;filter:blur(9px);opacity:.55;scale:1.06}
+.circle b{filter:drop-shadow(0 8px 3px #0002) blur(.4px)}
+.circle em{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;filter:blur(7px);animation:bokeh 3.5s ease-in-out infinite}@keyframes bokeh{50%{translate:14px -20px;scale:1.8;opacity:.2}}
+.circle s{position:absolute;top:-16px;width:7px;height:13px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(#bfe6ff,#2f86ff);z-index:2;animation:drop 1.4s cubic-bezier(.5,0,1,1) infinite}
+@keyframes drop{80%{translate:0 190px;scale:1;filter:blur(1px)}100%{translate:0 200px;scale:2.4 .25;opacity:0}}
+.circle[data-e=cry]{animation:blurin .7s,sob .55s .7s ease-in-out infinite}@keyframes sob{40%{translate:0 4px;scale:1.015 .985}60%{rotate:-1.5deg}}
+#kb{flex:none;padding:6px 3px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(#ffffff99,#d9ddffcc);backdrop-filter:blur(20px);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px #4a56b822;animation:kbup .25s;user-select:none;touch-action:manipulation}
+#kb[hidden]{display:none}@keyframes kbup{from{translate:0 100%}}#kb div{display:flex;justify-content:center;gap:3px;margin-top:6px}
+#kb button{flex:1;min-width:0;height:42px;padding:0;border-radius:11px;font-size:19px;background:#ffffffdd;color:#171a3d;border:1px solid #fff;box-shadow:0 2px 0 #6670d044}
+#kb button.fn{flex:1.35;background:#cfd6ffcc;font-size:15px}#kb button.space{flex:4;font-size:13px;color:#6a6f99}#kb button.on,#kb button.enter{background:linear-gradient(135deg,#5b5ff0,#2fbf9b);color:#fff}#kb button:active{scale:1.18}
+.circle[data-e=nerv]{animation:blurin .7s,jitter .16s .7s linear infinite;box-shadow:0 0 34px #ff5c7a99}@keyframes jitter{25%{translate:-3px 1px}75%{translate:3px -1px}}
+.circle[data-e=nerv] [data-part=eyes]{animation:dart .9s steps(1) infinite}@keyframes dart{25%{transform:translate(-7px,0)}50%{transform:translate(7px,1px)}75%{transform:translate(0,-4px)}}
+.circle strong{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 45px #ff3d6e99;animation:pulse .6s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.15}}
+</style></head><body>
+<div id="weather"></div><header><div class="who">Mint AI<div id="status">Мінтик онлайн</div></div></header>
+<div id="hero"><div id="orb"><svg viewBox="0 0 108 108"><defs><radialGradient id="g" cy=".65"><stop offset="0" stop-color="#8ff5d0"/><stop offset=".45" stop-color="#2b8f94"/><stop offset="1" stop-color="#2c236b"/></radialGradient></defs><path d="M56 22Q60 4 80 8Q76 26 56 22" fill="#1fae7a"/><path d="M54 18C78 40 90 56 82 74C74 94 34 94 26 74C18 56 30 40 54 18Z" fill="url(#g)"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M54 18C78 40 90 56 82 74C74 94 34 94 26 74C18 56 30 40 54 18Z;M54 20C76 40 94 58 84 76C72 92 36 96 24 72C16 56 32 38 54 20Z;M54 18C78 40 90 56 82 74C74 94 34 94 26 74C18 56 30 40 54 18Z"/></path><g style="filter:blur(6px)" opacity=".55"><circle cx="42" cy="64" r="11" fill="#b56cff"><animate attributeName="cx" values="40;66;40" dur="5s" repeatCount="indefinite"/></circle><circle cx="66" cy="72" r="10" fill="#4ff0c0"><animate attributeName="cy" values="76;54;76" dur="4s" repeatCount="indefinite"/></circle></g><ellipse cx="42" cy="47" rx="5" ry="11" transform="rotate(35 42 47)" fill="#fff" opacity=".35" style="filter:blur(2px)"/><g id="eyes"><rect class="eye" x="41" y="56" width="7" height="12" rx="3.5" fill="#fff"/><rect class="eye" x="60" y="56" width="7" height="12" rx="3.5" fill="#fff"/></g><g class="tears"><path d="M43 60Q24 58 20 96"/><path d="M65 60Q84 58 88 96"/></g><path id="brows" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path id="mouth" d="M47 74q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></div>
+<div id="chat"></div>
+<form id="f"><button type="button" class="rb" id="pic">+</button><input id="file" type="file" accept="image/*" hidden><input id="t" inputmode="none" placeholder="Напиши…" autocomplete="off"><button type="button" class="rb" id="snd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11v2M8 8v8M12 4v16M16 8v8M20 11v2"/></svg></button><button type="button" class="rb" id="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="rb go"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button></form><div id="kb" hidden></div>
+<script>
+const $=i=>document.getElementById(i);let history=[],busy=false,apiKey='AQ.Ab8RN6KbVsLCKt1l_CiJXTg7EpSDT0lXmTiqL8sxtu3P2JrtUw';
+function add(text,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=text;$('chat').append(d);$('chat').scrollTop=1e9}
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('t'),v=t.value.trim();if(!v||busy)return;t.value='';
+const key=apiKey;
+add((img?'📷 ':'')+v,true);busy=true;mood('think','Мінтик думає…');$('status').textContent='Мінтик думає…';
+const parts=[{text:prefix+v}];if(img)parts.push({inlineData:img});prefix='';img=null;
+history.push({role:'user',parts});
+try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+body:JSON.stringify({systemInstruction:{parts:[{text:'Ти Мінтик, живий м’ятний листочок, який відповідає лише анімаціями. Прочитай повідомлення з урахуванням розмови й сам вибери emotion, motion та один найдоречніший emoji. Обирай nerv, коли ситуація напружена, ніякова, тебе підозрюють, розпитують або кажуть, що треба поговорити.'}]},contents:history.slice(-20),generationConfig:{responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{emotion:{type:'STRING',enum:EMO},motion:{type:'STRING',enum:MOV},emoji:{type:'STRING'}},required:['emotion','motion','emoji']}}})});
+const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+let a=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'Не можу відповісти на це.';
+try{const o=JSON.parse(a);a=`[${o.emotion}][${o.motion}][${o.emoji}]`}catch(e){}const tg=[...a.matchAll(/\[([^\]\s]+)\]/g)].map(m=>m[1]),mo=EMO.includes(tg[0])?tg[0]:mind(a)||'happy';scene([mo,'відповідає…',4500]);setTimeout(()=>circle(mo,tg[1],tg[2]),50);history[history.length-1].parts=[parts[0]];history.push({role:'model',parts:[{text:a}]});}
+catch(err){history.pop();circle(mind(v)||'sad');add('Помилка: '+err.message)}
+busy=false;$('hero').classList.remove('think');$('status').textContent='Мінтик онлайн'};
+let img=null,prefix='',sound=true,idle;
+let ac;function beep(...n){if(!sound)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.16)})}
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep(520)});
+function mood(c,t){$('hero').className=c+($('hero').classList.contains('gone')?' gone':'');$('status').textContent=t}
+function wake(){clearTimeout(idle);if($('hero').classList.contains('sleep'))mood('','Мінтик онлайн');idle=setTimeout(()=>{if(!busy)mood('sleep','Мінтик дрімає…')},60000)}
+['click','input'].forEach(n=>document.addEventListener(n,wake));wake();
+function speak(a){beep(660,880,1100);if(sound&&window.Android){Android.speak(a);mood('talk','Мінтик говорить…');setTimeout(()=>mood('','Мінтик онлайн'),Math.min(a.length*70,20000));return}if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.lang='uk-UA';u.onstart=()=>mood('talk','Мінтик говорить…');u.onend=()=>mood('','Мінтик онлайн');speechSynthesis.speak(u)}
+$('snd').onclick=()=>{sound=!sound;$('snd').style.opacity=sound?1:.4;if(!sound){window.speechSynthesis&&speechSynthesis.cancel();window.Android&&Android.stop();mood('','Мінтик онлайн')}};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(busy)return;$('t').value=b.dataset.q;$('f').requestSubmit()});
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img={mimeType:f.type,data:r.result.split(',')[1]};add('Фото додано. Що з ним зробити?')};r.readAsDataURL(f);$('file').value=''};
+window.heard=x=>{$('t').value=x;$('f').requestSubmit()};
+$('mic').onclick=()=>{if(window.Android){Android.listen();return}const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add('Цей браузер не підтримує голосове введення.');return}const r=new R();r.lang='uk-UA';r.onresult=e=>{$('t').value=e.results[0][0].transcript;$('f').requestSubmit()};r.onerror=()=>add('Не вдалося розпізнати голос. Перевір дозвіл на мікрофон.');r.start()};
+let et=[];
+function look(x,y){$('eyes').style.transform=`translate(${x}px,${y}px)`}
+function fx(c,x,y){const s=document.createElement('span');s.className='fx';s.textContent=c;s.style.left=x+'%';s.style.top=y+'%';document.body.append(s);setTimeout(()=>s.remove(),2600)}
+const F={tongue:['M44 73q10 6 20 0q-4 14 -10 12q-5 -2 -4 -9',10,''],sick:['M45 78q4 -4 8 0t9 0',5,'M39 49l11 4M58 53l11 -4'],hot:['M46 74q8 14 16 0z',6,'M39 50h11M58 50h11'],cold:['M44 77l4 -4l4 4l4 -4l4 4l4 -4',13,'M39 51l11 -4M58 47l11 4'],dizzy:['M46 78q8 -6 16 0',3,'M40 58l9 10M49 58l-9 10M59 58l9 10M68 58l-9 10'],cool:['M46 75q10 7 18 -2',12,'M36 57h36M39 58v8h11v-8M58 58v8h11v-8'],angel:['M45 74q9 8 18 0',3,'M42 20a12 3 0 1 0 24 0a12 3 0 1 0 -24 0'],clown:['M38 70q16 22 32 0z',14,'M50 70a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'],think:['M50 76h8',12,'M58 49l11 -4'],sleep:['M50 76h8',2,''],cry:['M46 80q8 -10 16 0z',3,'M39 52l11 -5M58 47l11 5'],'':['M47 74q7 6 14 0',12,''],happy:['M44 72q10 14 20 0z',4,''],love:['M45 73q9 10 18 0',4,''],sad:['M47 79q7 -8 14 0',9,'M39 52l11 -5M58 47l11 5'],angry:['M47 78h14',8,'M39 47l11 6M58 53l11 -6'],surprised:['M50 77a4 5 0 1 0 8 0a4 5 0 1 0 -8 0',15,'M39 48q6 -6 11 0M58 48q6 -6 11 0'],nerv:['M45 76q4 -4 7 0t7 0t5 0',14,'M39 50l11 -3M58 47l11 3'],shy:['M50 76h8',6,''],hide:['M50 76h8',3,''],wink:['M46 73q8 9 16 0',12,'']};
+function face(e){const [m,eh,b]=F[e]||F[''];$('mouth').setAttribute('d',m);$('brows').setAttribute('d',b);document.querySelectorAll('#eyes rect').forEach((r,i)=>r.style.height=(e=='wink'&&i?3:eh)+'px')}
+const EM={"happy": "🤣😃🤗😅😄😀😂😆😁🙂🙃😊☺️😌🙂‍↕️👻🥳🤠😸😺🌞🌜🌝🎊🎉✨💫⭐🌟💯👏🙌✅👍", "love": "💖😘🥰😗😚😙😍🤩❤️🧡💓🩶💞💗❣️💌♥️💕💟🤍💝🩷💘🩵💛💙💚💜🤎🖤💋👥👤🫶🤝😻😽🤲👐🫂", "tongue": "😋🥹😛😜🤪🤤👅👄🍒", "wink": "😉👌👋👈👇👉🤘🤟🤙✌️🫰☝️🖐️✋🖖🫱🫲🫳🫴🫷🫸🤏🫵🤌🤞🤚👆✊👊🤛🤜💪🦾😏😈", "cry": "😭😢😥🥲😿❤️‍🩹💔💧", "sad": "😞☹️🙁🫤😕😔😓😟😦😧😩😫🥺🫠", "angry": "😡😠😤🤬👿👹👺💢😾🖕👎⛔💥🔥😼", "surprised": "😳😮😲😯🤯😵🙀‼️❗❓🕳️👀👁️", "nerv": "😰😨😬🫢😱🫣🤥🫨💦", "shy": "🤭🙈🙉🙊🫥😶🤫🤐", "think": "🤔🧐🤨🙄😐😑😒🙂‍↔️🧠🤓👽🤖👾✍️🫡👂👃👣🦴🦠🫀🩸🫁🦷🦻🦵🦶🦿🫆💅🤳🔵", "sleep": "😴🥱😪🫩😮‍💨💤🌚🌛☠️💀💨", "sick": "🤒🤢🤧🤮😷🤕💩", "hot": "🥵", "cold": "🥶☃️", "dizzy": "😵‍💫🥴😶‍🌫️", "cool": "😎🤑", "angel": "😇", "clown": "🤡😹"};
+const seg=s=>[...new Intl.Segmenter().segment(s)].map(x=>x.segment),isEm=c=>/\p{Extended_Pictographic}/u.test(c),bare=c=>c.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu,''),EMAP={};
+for(const k in EM)for(const c of seg(EM[k]))EMAP[bare(c)]??=k;let uem='';
+function mind(v){v=v.toLowerCase();for(const c of seg(v)){const k=EMAP[bare(c)];if(k)return k}const r=[['cry',/плач|поплач|з['’]їв|з['’]їла|образ|покину|йду від|прощавай/],['angry',/дурн|тупий|ненавиджу|бісиш|поган/],['sad',/сумно|сумую|плач|жаль|самотн|боляче/],['happy',/ура|круто|супер|привіт|hello|смішно|ахах|хаха/],['love',/люблю|дякую|класн|гарн|милий/],['surprised',/ого|вау|нічого собі|\?!|!!/],['nerv',/поговорити|боюся|страшно|нерву|хвилю|іспит|контрольн|де ти був|зізнавайся|це ти(?![а-яіїєґ])/]].find(x=>x[1].test(v));return r?r[0]:''}
+function sky(e){const w=$('weather');w.innerHTML='';w.className=e=='cry'?'rain':(e=='love'||e=='happy')?'sun':'';if(w.className=='sun')for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=Math.random()*96+'%';d.style.top=8+Math.random()*55+'%';d.style.animationDelay=-Math.random()*2+'s';w.append(d)}if(e=='cry')for(let i=0;i<45;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDelay=-Math.random()+'s';w.append(d)}}
+const EMO=['happy','cry','sad','angry','surprised','love','nerv','shy','hide','wink','think','sleep','tongue','sick','hot','cold','dizzy','cool','angel','clown'],MOV=['bounce','spin','sway','zoom','jelly','peek','float','dash'],FXS={none:'',hearts:'💖',stars:'⭐',cookies:'🍪',notes:'🎵',party:'🎉'};
+function voice(e,n){if(!sound)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+const k=.82+(n%48)/120+(n/48|0)*.012,sp=.85+(n%7)*.05,rep=(c,gap,d,a,b,step=0)=>Array.from({length:c},(_,i)=>[i*gap,d,a+i*step,b+i*step]);
+const S={tongue:rep(3,.16,.12,380,620,30),sick:rep(3,.3,.25,230,140),hot:rep(3,.3,.24,520,300),cold:rep(10,.06,.04,700,720),dizzy:rep(5,.18,.17,300,520,40),cool:[[0,.2,260,390],[.22,.3,390,300]],angel:rep(3,.2,.3,660,880,110),clown:rep(6,.1,.08,300,700,40),happy:rep(5+n%4,.13,.09,620,470,-18),love:rep(3,.22,.2,520,760,90),cry:rep(4,.34,.28,640,330,-30),sad:rep(2,.45,.4,380,240,-40),angry:rep(4,.11,.09,170,130),surprised:[[0,.35,350,980]],nerv:rep(7,.08,.06,560,610,6),shy:rep(2,.2,.14,470,560),hide:rep(3,.16,.1,500,300,-70),wink:[[0,.1,500,700],[.14,.18,700,900]],think:rep(3,.3,.2,300,340,25),sleep:rep(2,.8,.6,200,120)};
+for(const [at,d,a,b] of S[e]){const t=ac.currentTime+at*sp,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(a*k,t);o.frequency.exponentialRampToValueAtTime(b*k,t+d*sp);f.type='bandpass';f.Q.value=3;f.frequency.value=900+(n%11)*70;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*sp);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+d*sp+.02)}}
+function circle(e,mv,x){if(!EMO.includes(e))e='happy';if(!MOV.includes(mv))mv=MOV[Math.random()*8|0];const own=x&&isEm(x)?x:uem;if(!(x in FXS))x='none';const num=EMO.indexOf(e)*48+MOV.indexOf(mv)*6+Object.keys(FXS).indexOf(x)+1;const c=document.createElement('div');c.className='circle';c.dataset.e=e;const s=$('orb').querySelector('svg').cloneNode(true);s.querySelectorAll('[id]:not(radialGradient)').forEach(n=>{if(n.id=='eyes')n.style.transform='';n.dataset.part=n.id;n.removeAttribute('id')});
+const [m,eh,b]=F[e]||F[''];s.querySelector('[data-part=mouth]').setAttribute('d',m);s.querySelector('[data-part=brows]').setAttribute('d',b);s.querySelectorAll('[data-part=eyes] rect').forEach(r=>r.style.height=eh+'px');
+$('hero').classList.add('gone');$('chat').querySelectorAll('.circle').forEach(o=>o.classList.add('old'));voice(e,num);
+const w=document.createElement('div');w.className='mv '+mv;w.append(s);c.append(w);const POOL={tongue:'😋😛🍒🤤',sick:'🤒🤧🦠💊',hot:'🔥🥵☀️💦',cold:'❄️🥶☃️🧊',dizzy:'💫🌀⭐😵',cool:'😎✨💯🔥',angel:'😇✨🤍☁️',clown:'🤡🎈🎉🎪',happy:'😂🤣😄✨🌞🎈',cry:'💧😭💔🌧🥀',sad:'🥀🍂😞🌫',angry:'💢🔥⚡👿',surprised:'❗❓😱✨🤯',love:'💖💕🌹💘🥰',nerv:'💦❓😬⏰',shy:'🌸🙈☺🎀',hide:'🙈📦🌿👀',wink:'😉✨🍀💫',think:'💭❓💡🔍',sleep:'💤🌙⭐☁'};
+const pool=seg(POOL[e]),pics=[pool[num%pool.length],pool[(num*7+1)%pool.length]];if(FXS[x])pics.push(FXS[x]);if(own)pics.splice(0,pics.length,own,own,pics[0]);c.style.background=`linear-gradient(#fff,hsl(${num*47%360},75%,72%))`;
+for(let i=0;i<4+num%5;i++){const b=document.createElement('b');b.textContent=pics[i%pics.length];b.style.left=(5+(i*29+num*13)%80)+'%';b.style.fontSize=16+(i*7+num)%16+'px';b.style.animationDelay=-(i*.53%2)+'s';b.style.animationDuration=1.5+(num+i)%4*.5+'s';c.append(b)}
+const gh=w.cloneNode(true);gh.className+=' ghost';c.insertBefore(gh,w);
+const add2=(t,css)=>{const n=document.createElement(t);n.style.cssText=css;c.append(n)};for(let i=0;i<5;i++)add2('em',`left:${(i*23+num*7)%85}%;top:${(i*37+num*11)%80}%;animation-delay:-${i*.7}s`);
+if(e=='nerv'){for(let i=0;i<6;i++)add2('s',`left:${i%2?70+i*3:12+i*4}%;top:${22+i*6}%;animation-delay:-${i*.23}s;animation-duration:1.1s;height:11px`);add2('strong','')}
+if(e=='cry'){add2('u','');for(let i=0;i<14;i++)add2('s',`left:${(i*19+num)%92}%;animation-delay:-${(i*.29%1.4).toFixed(2)}s`)}c.onclick=()=>{c.dataset.e='';void c.offsetWidth;c.dataset.e=e;scene([e,'реагує…',3000]);voice(e,num)};$('chat').append(c);$('chat').scrollTop=1e9}
+function emo(e,t){sky(e);face(e);$('orb').dataset.e=e;$('status').textContent=t;if(navigator.vibrate&&e=='nerv')navigator.vibrate(80)}
+function scene(...steps){et.forEach(clearTimeout);let at=0;et=steps.concat([['','Мінтик онлайн',0]]).map(([e,t,ms,f])=>{const id=setTimeout(()=>{emo(e,t);f&&f()},at);at+=ms;return id})}
+function react(v){v=v.toLowerCase();
+if(/поговорити|поговорить|сварк|погано/.test(v))scene(['nerv','нервує…',1800,()=>fx('💧',68,15)],['hide','ховається',1800,()=>fx('🙈',8,10)],['shy','відводить очі',1500]);
+else if(/печив|печень|цукерк|з['’]їв/.test(v))scene(['shy','робить невинний вигляд',1500,()=>fx('😇',72,5)],['nerv','нервує…',1600,()=>fx('🍪',45,55)],['hide','ховається',1800]);
+else if(/люблю|дякую|класн|молодець/.test(v))scene(['love','тане від щастя',2800,()=>{fx('💐',8,20);fx('🎁',76,10);fx('🥺',12,65)}]);
+else{const e=mind(v);scene([e||'shy',e?'реагує…':'замислився',1500])}}
+let away=false;
+function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;$('chat').append(d);$('chat').scrollTop=1e9}
+function leave(){away=true;scene(['cry','плаче…',2500],['sad','збирає речі…',2000]);circle('cry','sway','none');
+setTimeout(()=>{circle('sad','float','none');const c=$('chat').lastElementChild;c.classList.add('leave');const s=document.createElement('b');s.className='case';s.textContent='🧳';c.append(s)},2500);
+setTimeout(()=>{sys('Мінтик покинув чат 💔');et.forEach(clearTimeout);sky('cry');$('status').textContent='не в мережі'},5500)}
+$('f').addEventListener('submit',ev=>{const v=$('t').value.trim(),l=v.toLowerCase();if(!v||busy)return;
+const sorry=/вибач|пробач|прости|сорі|извини/.test(l),bad=/ненавиджу тебе|тебе ненавиджу|йди геть|іди геть|пішов (ти|геть)|видалю тебе|заткнись|ти (тупий|дебіл|ідіот|нікчема|урод|лайно)|тупий бот/.test(l);
+if(away||bad){ev.preventDefault();ev.stopImmediatePropagation();add(v,true);$('t').value='';if(away&&sorry){away=false;sys('Мінтик повернувся 🌿');scene(['love','повернувся',3000]);circle('love','bounce','party')}else if(!away)leave();return}
+uem=seg(v).find(isEm)||'';react(v);},true);
+$('t').addEventListener('input',()=>{const n=$('t').value.length;look(Math.min(n,24)/3-4,6);$('status').textContent='дивиться, як ти пишеш…';const e=mind($('t').value);$('orb').dataset.e=e;face(e)});
+$('t').addEventListener('blur',()=>look(0,0));
+$('orb').onclick=()=>{scene(['nerv','лоскотно!',900,()=>fx('✨',60,10)]);beep(700,950)};
+setInterval(()=>{if(!busy&&document.activeElement!=$('t')&&!$('hero').classList.contains('sleep'))look(Math.random()*12-6,Math.random()*6-3)},1800);
+document.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.3;$('orb').style.setProperty('--ax',`${-y} ${x} 0 ${Math.hypot(x,y)*35}deg`)});
+setTimeout(()=>circle('happy'),100);
+const KB={uk:['йцукенгшщзхї','фівапролджє','ґячсмитьбю'],en:['qwertyuiop','asdfghjkl','zxcvbnm'],num:['1234567890','-/:;()₴&@"','.,?!’+=*%#'],emo:['😀😂🤣😊😍🥰😘😎','😢😭😡🤬😱🥶🥵🤔','❤️💔🎉🔥👍👋🍒😴']};
+let lang='uk',up=false;
+function type(s){const t=$('t'),a=t.selectionStart??t.value.length,b=t.selectionEnd??a;if(s===null){const l=a<b?t.value.slice(0,a):seg(t.value.slice(0,a)).slice(0,-1).join('');t.value=l+t.value.slice(b);t.setSelectionRange(l.length,l.length)}else t.setRangeText(s,a,b,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}
+function key(row,label,fn,cls=''){const k=document.createElement('button');k.type='button';k.textContent=label;k.className=cls;k.onclick=fn;row.append(k)}
+function draw(){const kb=$('kb');kb.innerHTML='';const row=()=>{const d=document.createElement('div');kb.append(d);return d};
+KB[lang].forEach((r,i)=>{const d=row();if(i==2&&(lang=='uk'||lang=='en'))key(d,'⇧',()=>{up=!up;draw()},up?'fn on':'fn');for(const c of seg(r)){const v=up?c.toUpperCase():c;key(d,v,()=>{type(v);if(up){up=false;draw()}})}if(i==2)key(d,'⌫',()=>type(null),'fn')});
+const d=row(),go=l=>()=>{lang=l;up=false;draw()};
+key(d,lang=='num'?'АБВ':'123',go(lang=='num'?'uk':'num'),'fn');key(d,'🌐',go(lang=='uk'?'en':'uk'),'fn');key(d,'😊',go(lang=='emo'?'uk':'emo'),'fn');key(d,'Mint AI',()=>type(' '),'space');key(d,'↵',()=>$('f').requestSubmit(),'fn enter');key(d,'⌄',()=>{kb.hidden=true},'fn')}
+const openKb=()=>{if($('kb').hidden){$('kb').hidden=false;draw();$('chat').scrollTop=1e9}};
+$('t').addEventListener('focus',openKb);$('t').addEventListener('click',openKb);
+$('kb').addEventListener('pointerdown',e=>e.preventDefault());
+$('chat').addEventListener('click',()=>{$('kb').hidden=true;$('t').blur()});
+</script></body></html>
